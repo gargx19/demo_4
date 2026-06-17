@@ -260,7 +260,9 @@ function SlideThree() {
           <FiCode />
         </div>
         <p className="demo-dev-kicker">Building websites. Solving problems.</p>
-        <h2>Krish Garg</h2>
+        <h2>
+          <span>Krish</span> <span>Garg</span>
+        </h2>
         <p className="demo-dev-role">Web Developer</p>
         <h3>Professional Website Development Services</h3>
         <p className="demo-dev-copy">
@@ -457,7 +459,7 @@ export default function DemoIntroPopup() {
               animate="center"
               exit="exit"
               transition={slideTransition}
-              className="relative z-10"
+              className="demo-popup-slide-frame relative z-10"
             >
               {currentSlide === 0 && <SlideOne />}
               {currentSlide === 1 && <SlideTwo />}
@@ -465,7 +467,7 @@ export default function DemoIntroPopup() {
             </motion.div>
           </AnimatePresence>
 
-          <div className="sticky bottom-0 z-20 flex items-center justify-between gap-4 border-t border-white/10 bg-[#07142d]/74 px-5 py-4 backdrop-blur-2xl sm:px-8">
+          <div className="demo-popup-controls z-20 flex items-center justify-between gap-4 border-t border-white/10 bg-[#07142d]/74 px-5 py-4 backdrop-blur-2xl sm:px-8">
             <div className="flex w-20 justify-start">
               {currentSlide > 0 && (
                 <NavButton direction="left" label="Previous popup slide" onClick={goPrevious} disabled={isChanging} />

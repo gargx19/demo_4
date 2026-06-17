@@ -304,6 +304,8 @@ li {
 
 .demo-popup-shell {
   position: relative;
+  display: flex;
+  flex-direction: column;
   width: min(1040px, 94vw);
   max-height: min(92vh, 860px);
   overflow: hidden;
@@ -322,6 +324,20 @@ li {
   backdrop-filter: blur(28px);
   perspective: 1200px;
   transform-style: preserve-3d;
+}
+
+.demo-popup-slide-frame {
+  min-height: 0;
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.demo-popup-controls {
+  flex: 0 0 auto;
 }
 
 .demo-popup-shell::before {
@@ -478,6 +494,8 @@ li {
   display: grid;
   grid-template-columns: minmax(245px, 0.72fr) minmax(0, 1.28fr);
   gap: 12px;
+  width: 100%;
+  min-width: 0;
   min-height: 452px;
   padding: 16px;
 }
@@ -489,6 +507,7 @@ li {
 .demo-process-card,
 .demo-quote-card,
 .demo-phone-card {
+  min-width: 0;
   border: 1px solid rgba(255, 255, 255, 0.14);
   background:
     linear-gradient(145deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.04)),
@@ -499,6 +518,8 @@ li {
 
 .demo-dev-hero-card {
   position: relative;
+  width: 100%;
+  min-width: 0;
   overflow: hidden;
   border-radius: 28px;
   padding: 16px;
@@ -556,6 +577,10 @@ li {
   text-transform: uppercase;
 }
 
+.demo-dev-hero-card h2 span {
+  display: inline;
+}
+
 .demo-dev-role {
   margin-top: 8px;
   color: rgba(196, 181, 253, 0.92);
@@ -590,6 +615,7 @@ li {
   display: grid;
   place-items: center;
   gap: 6px;
+  min-width: 0;
   min-height: 54px;
   border-radius: 18px;
   border: 1px solid rgba(255, 255, 255, 0.12);
@@ -638,6 +664,7 @@ li {
 }
 
 .demo-dev-board {
+  min-width: 0;
   overflow: hidden;
   border-radius: 28px;
   padding: 12px;
@@ -800,15 +827,15 @@ li {
 }
 
 .demo-phone-card strong {
-    display: block;
-    margin-top: 2px;
-    color: white;
+  display: block;
+  margin-top: 2px;
+  color: white;
   font-size: 1.02rem;
 }
 
 @media (max-width: 1023px) {
   .demo-popup-shell {
-    overflow-y: auto;
+    overflow: hidden;
   }
 
   .demo-dev-showcase {
@@ -873,8 +900,14 @@ input[type="range"]::-moz-range-thumb {
 @media (max-width: 767px) {
   .demo-popup-shell {
     width: 92vw;
+    max-width: calc(100vw - 24px);
     max-height: 92svh;
+    overflow-x: hidden;
     overflow-y: auto;
+    background:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04)),
+      radial-gradient(circle at 12% 12%, rgba(59, 130, 246, 0.18), transparent 38%),
+      rgba(4, 12, 31, 0.95);
     border-radius: 26px;
     box-shadow:
       0 20px 70px rgba(0, 0, 0, 0.48),
@@ -907,7 +940,8 @@ input[type="range"]::-moz-range-thumb {
 
   .demo-dev-showcase {
     gap: 12px;
-    padding: 14px;
+    overflow-x: hidden;
+    padding: 14px 12px 18px;
   }
 
   .demo-dev-hero-card,
@@ -917,27 +951,40 @@ input[type="range"]::-moz-range-thumb {
   .demo-process-card,
   .demo-quote-card,
   .demo-phone-card {
+    background:
+      linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04)),
+      rgba(5, 16, 39, 0.9);
     border-radius: 20px;
     backdrop-filter: blur(10px);
   }
 
   .demo-dev-hero-card,
   .demo-dev-board {
+    max-width: 100%;
+    overflow: hidden;
     padding: 14px;
   }
 
   .demo-dev-code-mark {
-    height: 46px;
-    width: 46px;
+    height: 42px;
+    width: 42px;
     border-radius: 15px;
+    font-size: 1.35rem;
   }
 
   .demo-dev-hero-card h2 {
-    font-size: clamp(2.35rem, 17vw, 3.7rem);
+    font-size: clamp(2.15rem, 10.8vw, 2.62rem);
+    letter-spacing: 0;
+    line-height: 0.92;
+  }
+
+  .demo-dev-hero-card h2 span {
+    display: inline;
   }
 
   .demo-dev-role {
-    letter-spacing: 0.24em;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
   }
 
   .demo-dev-hero-card h3,
@@ -950,8 +997,9 @@ input[type="range"]::-moz-range-thumb {
   }
 
   .demo-dev-feature-row span {
+    border-radius: 16px;
     min-height: 56px;
-    font-size: 0.68rem;
+    font-size: 0.66rem;
   }
 
   .demo-build-grid {
@@ -967,9 +1015,14 @@ input[type="range"]::-moz-range-thumb {
   }
 
   .demo-process-card div {
-    grid-template-columns: repeat(5, 68px);
-    overflow-x: auto;
-    padding-bottom: 4px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    overflow: visible;
+    padding-bottom: 0;
+  }
+
+  .demo-process-card span {
+    font-size: 0.5rem;
+    overflow-wrap: anywhere;
   }
 
   .demo-quote-card,
