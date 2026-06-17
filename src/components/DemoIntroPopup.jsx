@@ -1,18 +1,25 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { FaInstagram, FaLaptopCode, FaRegGem, FaWhatsapp } from "react-icons/fa";
 import { FiChevronLeft, FiChevronRight, FiCode, FiX } from "react-icons/fi";
 import { GiSparkles } from "react-icons/gi";
 import pamphletImage from "../assets/krish-garg-web-development-pamphlet.png";
 
 const slideVariants = {
-  enter: (direction) => ({
-    opacity: 0,
-    x: direction > 0 ? 90 : -90,
-    rotateY: direction > 0 ? -16 : 16,
-    scale: 0.94,
-    filter: "blur(12px)",
-  }),
+  enter: ({ direction, isMobile }) =>
+    isMobile
+      ? {
+          opacity: 0,
+          x: direction > 0 ? 34 : -34,
+          scale: 0.985,
+        }
+      : {
+          opacity: 0,
+          x: direction > 0 ? 90 : -90,
+          rotateY: direction > 0 ? -16 : 16,
+          scale: 0.94,
+          filter: "blur(12px)",
+        },
   center: {
     opacity: 1,
     x: 0,
@@ -20,13 +27,20 @@ const slideVariants = {
     scale: 1,
     filter: "blur(0px)",
   },
-  exit: (direction) => ({
-    opacity: 0,
-    x: direction > 0 ? -90 : 90,
-    rotateY: direction > 0 ? 16 : -16,
-    scale: 0.94,
-    filter: "blur(12px)",
-  }),
+  exit: ({ direction, isMobile }) =>
+    isMobile
+      ? {
+          opacity: 0,
+          x: direction > 0 ? -34 : 34,
+          scale: 0.985,
+        }
+      : {
+          opacity: 0,
+          x: direction > 0 ? -90 : 90,
+          rotateY: direction > 0 ? 16 : -16,
+          scale: 0.94,
+          filter: "blur(12px)",
+        },
 };
 
 const particles = Array.from({ length: 22 }, (_, index) => ({
@@ -212,6 +226,8 @@ function SlideThree() {
           <img
             src={pamphletImage}
             alt="Krish Garg professional website development services pamphlet"
+            decoding="async"
+            loading="eager"
             className="h-full max-h-[54vh] w-full rounded-[24px] object-contain sm:max-h-[64vh]"
           />
         </div>
@@ -222,9 +238,17 @@ function SlideThree() {
 
 export default function DemoIntroPopup() {
   const [isOpen, setIsOpen] = useState(true);
+  const [isMobile, setIsMobile] = useState(false);
   const [[currentSlide, direction], setSlide] = useState([0, 1]);
 
   const closeAllowed = currentSlide === 2;
+  const slideTransition = useMemo(
+    () =>
+      isMobile
+        ? { duration: 0.24, ease: [0.22, 1, 0.36, 1] }
+        : { type: "spring", stiffness: 118, damping: 20 },
+    [isMobile],
+  );
 
   const goNext = () => {
     setSlide(([slide]) => [Math.min(slide + 1, 2), 1]);
@@ -237,6 +261,19 @@ export default function DemoIntroPopup() {
   const closePopup = () => {
     if (closeAllowed) setIsOpen(false);
   };
+
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 767px)");
+    const updateMode = () => setIsMobile(media.matches);
+    updateMode();
+    media.addEventListener("change", updateMode);
+    return () => media.removeEventListener("change", updateMode);
+  }, []);
+
+  useEffect(() => {
+    const image = new Image();
+    image.src = pamphletImage;
+  }, []);
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -273,15 +310,15 @@ export default function DemoIntroPopup() {
           <PopupParticles />
           <FloatingDecor />
 
-          <AnimatePresence mode="wait" custom={direction}>
+          <AnimatePresence mode={isMobile ? "sync" : "wait"} custom={{ direction, isMobile }}>
             <motion.div
               key={currentSlide}
-              custom={direction}
+              custom={{ direction, isMobile }}
               variants={slideVariants}
               initial="enter"
               animate="center"
               exit="exit"
-              transition={{ type: "spring", stiffness: 118, damping: 20 }}
+              transition={slideTransition}
               className="relative z-10"
             >
               {currentSlide === 0 && <SlideOne />}

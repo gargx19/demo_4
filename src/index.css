@@ -588,10 +588,24 @@ input[type="range"]::-moz-range-thumb {
     max-height: 92svh;
     overflow-y: auto;
     border-radius: 26px;
+    box-shadow:
+      0 20px 70px rgba(0, 0, 0, 0.48),
+      0 0 34px rgba(37, 99, 235, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(14px);
   }
 
   .demo-popup-shell::after {
     border-radius: 25px;
+  }
+
+  .demo-popup-particle:nth-child(n + 11) {
+    display: none;
+  }
+
+  .demo-popup-ring,
+  .demo-floating-code {
+    animation: none !important;
   }
 
   .demo-popup-nav-button {
@@ -604,8 +618,17 @@ input[type="range"]::-moz-range-thumb {
   }
 
   .demo-pamphlet-stage {
-    animation-duration: 8s;
+    animation: none;
     transform: perspective(900px) rotateX(2deg) rotateY(-3deg);
+  }
+
+  .demo-pamphlet-stage::before {
+    filter: blur(8px);
+  }
+
+  .demo-pamphlet-frame::after {
+    animation: none;
+    opacity: 0;
   }
 
   .demo-pamphlet-frame {
