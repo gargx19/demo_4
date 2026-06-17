@@ -1,9 +1,26 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useMemo, useState } from "react";
-import { FaInstagram, FaLaptopCode, FaRegGem, FaWhatsapp } from "react-icons/fa";
+import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  FaBolt,
+  FaCalendarAlt,
+  FaCheckCircle,
+  FaDesktop,
+  FaGraduationCap,
+  FaInstagram,
+  FaLaptopCode,
+  FaMobileAlt,
+  FaPaperPlane,
+  FaPhoneAlt,
+  FaRegGem,
+  FaRocket,
+  FaShieldAlt,
+  FaShoppingCart,
+  FaUserTie,
+  FaUtensils,
+  FaWhatsapp,
+} from "react-icons/fa";
 import { FiChevronLeft, FiChevronRight, FiCode, FiX } from "react-icons/fi";
 import { GiSparkles } from "react-icons/gi";
-import pamphletImage from "../assets/krish-garg-web-development-pamphlet.png";
 
 const slideVariants = {
   enter: ({ direction, isMobile }) =>
@@ -50,6 +67,39 @@ const particles = Array.from({ length: 22 }, (_, index) => ({
   delay: (index % 7) * 0.28,
   size: index % 4 === 0 ? 4 : 2,
 }));
+
+const buildItems = [
+  ["Business", FaDesktop],
+  ["Portfolio", FaUserTie],
+  ["Coaching", FaGraduationCap],
+  ["E-Commerce", FaShoppingCart],
+  ["Restaurant", FaUtensils],
+  ["Booking", FaCalendarAlt],
+  ["Custom App", FiCode],
+];
+
+const pricingCards = [
+  {
+    name: "Starter",
+    price: "Rs. 9,999",
+    features: ["Up to 5 pages", "Mobile responsive", "Contact form", "Basic SEO"],
+  },
+  {
+    name: "Business",
+    price: "Rs. 14,999",
+    featured: true,
+    features: ["Up to 10 pages", "Modern UI/UX", "Basic admin panel", "Advanced SEO"],
+  },
+  {
+    name: "Custom",
+    price: "Quote Based",
+    features: ["E-commerce", "Booking systems", "Dashboards", "API integrations"],
+  },
+];
+
+const processSteps = ["Discuss", "Design", "Develop", "Test", "Deliver"];
+
+const whyChoose = ["Modern design", "Mobile responsive", "Fast loading", "SEO-friendly", "Secure code"];
 
 function PopupParticles() {
   return (
@@ -106,13 +156,14 @@ function FloatingDecor() {
   );
 }
 
-function NavButton({ direction, onClick, label }) {
+function NavButton({ direction, onClick, label, disabled = false }) {
   const Icon = direction === "left" ? FiChevronLeft : FiChevronRight;
   return (
     <motion.button
       type="button"
       aria-label={label}
       onClick={onClick}
+      disabled={disabled}
       whileHover={{ scale: 1.08, y: -2 }}
       whileTap={{ scale: 0.94 }}
       className="demo-popup-nav-button"
@@ -203,35 +254,114 @@ function SlideTwo() {
 
 function SlideThree() {
   return (
-    <div className="grid gap-7 px-4 py-8 sm:px-8 lg:grid-cols-[0.72fr_1.28fr] lg:items-center lg:px-10">
-      <div className="text-center lg:text-left">
-        <p className="text-xs font-bold uppercase tracking-[0.32em] text-sky-200/80">Premium Services Preview</p>
-        <h2 className="mt-4 text-4xl font-black leading-tight text-white sm:text-5xl">
-          Want a website like this?
-        </h2>
-        <p className="mt-5 text-base leading-8 text-white/70 sm:text-lg">
-          Let&apos;s create a modern, fast, responsive, and customer-engaging website for your business.
+    <div className="demo-dev-showcase">
+      <div className="demo-dev-hero-card">
+        <div className="demo-dev-code-mark" aria-hidden="true">
+          <FiCode />
+        </div>
+        <p className="demo-dev-kicker">Building websites. Solving problems.</p>
+        <h2>Krish Garg</h2>
+        <p className="demo-dev-role">Web Developer</p>
+        <h3>Professional Website Development Services</h3>
+        <p className="demo-dev-copy">
+          Modern, fast and responsive websites that help your business grow online.
         </p>
-        <div className="mt-6 rounded-3xl border border-white/12 bg-white/[0.07] p-5 text-sm leading-7 text-white/68 backdrop-blur-xl">
-          Professional Website Development Services with premium UI, fast performance, responsive layouts, and conversion-focused presentation.
+
+        <div className="demo-dev-feature-row">
+          {[
+            ["Fast", FaBolt],
+            ["Mobile", FaMobileAlt],
+            ["Secure", FaShieldAlt],
+          ].map(([label, Icon]) => (
+            <span key={label}>
+              <Icon aria-hidden="true" />
+              {label}
+            </span>
+          ))}
+        </div>
+
+        <div className="demo-dev-price-card">
+          <span>Starting from</span>
+          <strong>Rs. 10,000*</strong>
+          <small>Final price depends on website type, features and requirements.</small>
         </div>
       </div>
 
-      <motion.div
-        className="demo-pamphlet-stage"
-        whileHover={{ rotateX: 0, rotateY: 0, scale: 1.015 }}
-        transition={{ type: "spring", stiffness: 120, damping: 18 }}
-      >
-        <div className="demo-pamphlet-frame">
-          <img
-            src={pamphletImage}
-            alt="Krish Garg professional website development services pamphlet"
-            decoding="async"
-            loading="eager"
-            className="h-full max-h-[54vh] w-full rounded-[24px] object-contain sm:max-h-[64vh]"
-          />
+      <div className="demo-dev-board">
+        <div className="demo-dev-board-head">
+          <div>
+            <p>Want a website like this?</p>
+            <h3>Let&apos;s create a premium online presence.</h3>
+          </div>
+          <FaRocket aria-hidden="true" />
         </div>
-      </motion.div>
+
+        <div className="demo-build-grid" aria-label="Website types Krish Garg can build">
+          {buildItems.map(([label, Icon]) => (
+            <motion.div key={label} whileHover={{ y: -4 }} className="demo-build-tile">
+              <Icon aria-hidden="true" />
+              <span>{label}</span>
+            </motion.div>
+          ))}
+        </div>
+
+        <div className="demo-pricing-grid">
+          {pricingCards.map((plan) => (
+            <div key={plan.name} className={`demo-mini-price ${plan.featured ? "is-featured" : ""}`}>
+              <p>{plan.name}</p>
+              <strong>{plan.price}</strong>
+              <ul>
+                {plan.features.map((feature) => (
+                  <li key={feature}>
+                    <FaCheckCircle aria-hidden="true" />
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        <div className="demo-dev-bottom-grid">
+          <div className="demo-why-card">
+            <p>Why choose me?</p>
+            {whyChoose.map((item) => (
+              <span key={item}>
+                <FaCheckCircle aria-hidden="true" />
+                {item}
+              </span>
+            ))}
+          </div>
+
+          <div className="demo-process-card">
+            <p>Development process</p>
+            <div>
+              {processSteps.map((step, index) => (
+                <span key={step}>
+                  <b>{index + 1}</b>
+                  {step}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="demo-quote-card">
+            <FaPaperPlane aria-hidden="true" />
+            <div>
+              <p>Get a free quote</p>
+              <span>Website type, pages, features, style and references.</span>
+            </div>
+          </div>
+
+          <div className="demo-phone-card">
+            <FaPhoneAlt aria-hidden="true" />
+            <div>
+              <p>Contact me</p>
+              <strong>9115116400</strong>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
@@ -239,6 +369,8 @@ function SlideThree() {
 export default function DemoIntroPopup() {
   const [isOpen, setIsOpen] = useState(true);
   const [isMobile, setIsMobile] = useState(false);
+  const [isChanging, setIsChanging] = useState(false);
+  const transitionTimer = useRef(null);
   const [[currentSlide, direction], setSlide] = useState([0, 1]);
 
   const closeAllowed = currentSlide === 2;
@@ -250,16 +382,24 @@ export default function DemoIntroPopup() {
     [isMobile],
   );
 
+  const changeSlide = (nextSlide, nextDirection) => {
+    if (isChanging || nextSlide === currentSlide) return;
+    window.clearTimeout(transitionTimer.current);
+    setIsChanging(true);
+    setSlide([nextSlide, nextDirection]);
+    transitionTimer.current = window.setTimeout(() => setIsChanging(false), isMobile ? 560 : 720);
+  };
+
   const goNext = () => {
-    setSlide(([slide]) => [Math.min(slide + 1, 2), 1]);
+    changeSlide(Math.min(currentSlide + 1, 2), 1);
   };
 
   const goPrevious = () => {
-    setSlide(([slide]) => [Math.max(slide - 1, 0), -1]);
+    changeSlide(Math.max(currentSlide - 1, 0), -1);
   };
 
   const closePopup = () => {
-    if (closeAllowed) setIsOpen(false);
+    if (closeAllowed && !isChanging) setIsOpen(false);
   };
 
   useEffect(() => {
@@ -271,20 +411,18 @@ export default function DemoIntroPopup() {
   }, []);
 
   useEffect(() => {
-    const image = new Image();
-    image.src = pamphletImage;
-  }, []);
-
-  useEffect(() => {
     if (!isOpen) return undefined;
     const handleKeyDown = (event) => {
+      if (isChanging) return;
       if (event.key === "ArrowRight" && currentSlide < 2) goNext();
       if (event.key === "ArrowLeft" && currentSlide > 0) goPrevious();
       if (event.key === "Escape" && currentSlide === 2) closePopup();
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [currentSlide, isOpen]);
+  }, [currentSlide, isChanging, isOpen]);
+
+  useEffect(() => () => window.clearTimeout(transitionTimer.current), []);
 
   if (!isOpen) return null;
 
@@ -310,7 +448,7 @@ export default function DemoIntroPopup() {
           <PopupParticles />
           <FloatingDecor />
 
-          <AnimatePresence mode={isMobile ? "sync" : "wait"} custom={{ direction, isMobile }}>
+          <AnimatePresence mode="wait" custom={{ direction, isMobile }}>
             <motion.div
               key={currentSlide}
               custom={{ direction, isMobile }}
@@ -329,7 +467,9 @@ export default function DemoIntroPopup() {
 
           <div className="sticky bottom-0 z-20 flex items-center justify-between gap-4 border-t border-white/10 bg-[#07142d]/74 px-5 py-4 backdrop-blur-2xl sm:px-8">
             <div className="flex w-20 justify-start">
-              {currentSlide > 0 && <NavButton direction="left" label="Previous popup slide" onClick={goPrevious} />}
+              {currentSlide > 0 && (
+                <NavButton direction="left" label="Previous popup slide" onClick={goPrevious} disabled={isChanging} />
+              )}
             </div>
 
             <div className="flex items-center gap-2" aria-label="Popup slide progress">
@@ -344,12 +484,15 @@ export default function DemoIntroPopup() {
             </div>
 
             <div className="flex w-20 justify-end">
-              {currentSlide < 2 && <NavButton direction="right" label="Next popup slide" onClick={goNext} />}
+              {currentSlide < 2 && (
+                <NavButton direction="right" label="Next popup slide" onClick={goNext} disabled={isChanging} />
+              )}
               {currentSlide === 2 && (
                 <motion.button
                   type="button"
                   aria-label="Close demo popup"
                   onClick={closePopup}
+                  disabled={isChanging}
                   whileHover={{ scale: 1.08, rotate: 8 }}
                   whileTap={{ scale: 0.94 }}
                   className="demo-popup-nav-button"
