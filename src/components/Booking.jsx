@@ -4,6 +4,7 @@ import { FiCheckCircle, FiSend } from "react-icons/fi";
 import { FaInstagram, FaWhatsapp } from "react-icons/fa";
 import { serviceOptions } from "../data/siteData";
 import SectionHeading from "./SectionHeading";
+import ScrollReveal from "./ScrollReveal";
 
 const initialForm = {
   name: "",
@@ -68,6 +69,12 @@ export default function Booking() {
             />
 
             <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+              <div className="glass-card metal-border rounded-lg p-5 sm:col-span-2 lg:col-span-1">
+                <p className="text-xs font-bold uppercase tracking-[0.22em] text-champagne">New Client Luxury Welcome Offer</p>
+                <p className="mt-2 text-sm leading-7 text-pearl/66">
+                  Begin with a consultation-led service recommendation tailored to your moment.
+                </p>
+              </div>
               <a
                 href="https://wa.me/910000000000"
                 className="glass-card inline-flex items-center gap-3 rounded-lg px-5 py-4 text-sm font-bold text-pearl transition hover:-translate-y-1 hover:border-champagne/45 hover:text-champagne"
@@ -86,11 +93,10 @@ export default function Booking() {
 
           </div>
 
-          <motion.form
-            initial={{ opacity: 0, y: 32, filter: "blur(12px)" }}
-            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            viewport={{ once: true, margin: "-70px" }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          <ScrollReveal
+            as="form"
+            distance={48}
+            rotate={3}
             onSubmit={handleSubmit}
             className="glass-card metal-border rounded-lg p-5 sm:p-7"
             noValidate
@@ -194,7 +200,7 @@ export default function Booking() {
               <FiSend aria-hidden="true" />
               Submit Booking Request
             </button>
-          </motion.form>
+          </ScrollReveal>
         </div>
       </div>
 

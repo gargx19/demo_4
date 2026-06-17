@@ -5,6 +5,7 @@ import BeforeAfter from "./components/BeforeAfter";
 import Booking from "./components/Booking";
 import Contact from "./components/Contact";
 import CursorGlow from "./components/CursorGlow";
+import DemoIntroPopup from "./components/DemoIntroPopup";
 import Experience from "./components/Experience";
 import FAQ from "./components/FAQ";
 import FloatingCTA from "./components/FloatingCTA";
@@ -16,6 +17,7 @@ import Navbar from "./components/Navbar";
 import Packages from "./components/Packages";
 import ScrollProgress from "./components/ScrollProgress";
 import Services from "./components/Services";
+import SmoothScroll from "./components/SmoothScroll";
 import Stats from "./components/Stats";
 import Team from "./components/Team";
 import Testimonials from "./components/Testimonials";
@@ -34,7 +36,9 @@ export default function App() {
       <ScrollProgress />
       <CursorGlow />
       <AnimatedBackground />
+      <SmoothScroll />
       <Navbar />
+      <DemoIntroPopup />
 
       <motion.main
         initial={{ opacity: 0 }}

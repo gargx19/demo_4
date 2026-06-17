@@ -37,7 +37,7 @@ export default function FloatingCTA() {
             <a
               href="https://wa.me/910000000000"
               aria-label="Chat on WhatsApp"
-              className="grid h-14 w-14 place-items-center rounded-full border border-pearl/15 bg-[#1fa855] text-xl text-white shadow-[0_18px_48px_rgba(31,168,85,0.32)]"
+              className="grid h-14 w-14 place-items-center rounded-full border border-pearl/15 bg-night/75 text-xl text-champagne shadow-gold backdrop-blur-xl"
             >
               <FaWhatsapp aria-hidden="true" />
             </a>
@@ -45,13 +45,31 @@ export default function FloatingCTA() {
         )}
       </AnimatePresence>
 
-      <a
-        href="https://wa.me/910000000000"
-        aria-label="Chat on WhatsApp"
-        className="fixed bottom-7 right-7 z-[95] hidden h-14 w-14 place-items-center rounded-full border border-white/20 bg-[#1fa855] text-2xl text-white shadow-[0_18px_48px_rgba(31,168,85,0.32)] transition hover:-translate-y-1 md:grid"
-      >
-        <FaWhatsapp aria-hidden="true" />
-      </a>
+      <AnimatePresence>
+        {showMobileBar && (
+          <motion.div
+            initial={{ opacity: 0, y: 22 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 22 }}
+            className="fixed bottom-7 right-7 z-[95] hidden items-center gap-3 md:flex"
+          >
+            <a
+              href="#booking"
+              className="shine-button inline-flex items-center gap-2 rounded-full px-5 py-4 text-sm font-bold transition hover:-translate-y-1"
+            >
+              <FaCalendarCheck aria-hidden="true" />
+              Book Now
+            </a>
+            <a
+              href="https://wa.me/910000000000"
+              aria-label="Chat on WhatsApp"
+              className="grid h-14 w-14 place-items-center rounded-full border border-pearl/15 bg-night/75 text-2xl text-champagne shadow-gold backdrop-blur-xl transition hover:-translate-y-1 hover:border-champagne/45"
+            >
+              <FaWhatsapp aria-hidden="true" />
+            </a>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <AnimatePresence>
         {showTop && (
@@ -61,7 +79,7 @@ export default function FloatingCTA() {
             exit={{ opacity: 0, y: 20, scale: 0.9 }}
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="fixed bottom-24 right-7 z-[95] hidden h-12 w-12 place-items-center rounded-full border border-pearl/15 bg-night/75 text-pearl shadow-glow backdrop-blur-xl transition hover:border-champagne/45 hover:text-champagne md:grid"
+            className="fixed bottom-28 right-7 z-[96] hidden h-12 w-12 place-items-center rounded-full border border-pearl/15 bg-night/75 text-pearl shadow-glow backdrop-blur-xl transition hover:border-champagne/45 hover:text-champagne md:grid"
             aria-label="Back to top"
           >
             <FiArrowUp aria-hidden="true" />

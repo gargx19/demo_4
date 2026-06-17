@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { FiMenu, FiX } from "react-icons/fi";
-import { navLinks } from "../data/siteData";
+import { navLinks, socialLinks } from "../data/siteData";
+import MagneticLink from "./MagneticLink";
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -67,10 +68,10 @@ export default function Navbar() {
         initial={{ y: -28, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        className={`mx-auto flex max-w-7xl items-center justify-between rounded-lg border px-4 py-3 backdrop-blur-2xl transition ${
+        className={`relative z-[2] mx-auto flex max-w-7xl items-center justify-between rounded-lg border px-4 backdrop-blur-2xl transition-all duration-500 ${
           scrolled
-            ? "border-pearl/15 bg-night/76 shadow-[0_18px_55px_rgba(0,0,0,0.32)]"
-            : "border-pearl/10 bg-pearl/[0.055]"
+            ? "border-champagne/22 bg-night/78 py-2 shadow-[0_18px_55px_rgba(0,0,0,0.32),0_0_32px_rgba(241,209,154,0.13)]"
+            : "border-pearl/10 bg-pearl/[0.055] py-3"
         }`}
       >
         <a href="#home" className="flex items-center gap-3" aria-label="demo 4 home">
@@ -82,16 +83,16 @@ export default function Navbar() {
 
         <div className="hidden items-center gap-1 lg:flex">{navLinks.slice(0, -1).map((link) => renderLink(link))}</div>
 
-        <a
+        <MagneticLink
           href="#booking"
           className="shine-button hidden rounded-full px-5 py-3 text-sm font-bold transition hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-champagne/60 lg:inline-flex"
         >
-          Book Appointment
-        </a>
+          Book Now
+        </MagneticLink>
 
         <button
           type="button"
-          className="grid h-11 w-11 place-items-center rounded-full border border-pearl/15 bg-pearl/[0.07] text-pearl transition hover:border-champagne/45 lg:hidden"
+          className="grid h-11 w-11 place-items-center rounded-full border border-pearl/15 bg-pearl/[0.07] text-pearl transition hover:border-champagne/45 focus:outline-none focus:ring-2 focus:ring-champagne/45 lg:hidden"
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen((current) => !current)}
@@ -103,20 +104,36 @@ export default function Navbar() {
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -14, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -14, scale: 0.98 }}
+            initial={{ opacity: 0, y: -18 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -18 }}
             transition={{ duration: 0.24 }}
-            className="fixed inset-x-4 top-[92px] max-h-[calc(100svh-112px)] overflow-y-auto rounded-lg border border-pearl/16 bg-[#0d0a0b]/95 p-4 shadow-glow backdrop-blur-2xl lg:hidden"
+            className="fixed inset-0 z-[1] overflow-y-auto bg-[#090707]/98 px-5 pb-8 pt-28 shadow-glow backdrop-blur-2xl lg:hidden"
           >
-            <div className="grid gap-2">{navLinks.map((link) => renderLink(link, true))}</div>
+            <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(241,209,154,0.1),transparent_36%),linear-gradient(245deg,rgba(187,167,255,0.08),transparent_42%)]" />
+            <div className="relative mx-auto grid max-w-md gap-2">{navLinks.map((link) => renderLink(link, true))}</div>
             <a
               href="#booking"
               onClick={() => setMenuOpen(false)}
-              className="shine-button mt-4 flex justify-center rounded-full px-5 py-3 text-sm font-bold"
+              className="shine-button relative mx-auto mt-5 flex max-w-md justify-center rounded-full px-5 py-4 text-sm font-bold"
             >
-              Book Appointment
+              Book Now
             </a>
+            <div className="relative mx-auto mt-6 flex max-w-md justify-center gap-3">
+              {socialLinks.map((link) => {
+                const Icon = link.icon;
+                return (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    aria-label={link.label}
+                    className="grid h-11 w-11 place-items-center rounded-full border border-pearl/14 bg-pearl/[0.06] text-pearl transition hover:border-champagne/45 hover:text-champagne"
+                  >
+                    <Icon aria-hidden="true" />
+                  </a>
+                );
+              })}
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

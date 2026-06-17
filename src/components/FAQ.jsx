@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { FiChevronDown } from "react-icons/fi";
 import { faqs } from "../data/siteData";
 import SectionHeading from "./SectionHeading";
+import ScrollReveal from "./ScrollReveal";
 
 export default function FAQ() {
   const [openIndex, setOpenIndex] = useState(0);
@@ -20,12 +21,11 @@ export default function FAQ() {
           {faqs.map((item, index) => {
             const isOpen = openIndex === index;
             return (
-              <motion.div
+              <ScrollReveal
                 key={item.question}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.45, delay: index * 0.04 }}
+                index={index}
+                distance={30}
+                blur={8}
                 className="glass-card rounded-lg"
               >
                 <button
@@ -52,7 +52,7 @@ export default function FAQ() {
                     </motion.div>
                   )}
                 </AnimatePresence>
-              </motion.div>
+              </ScrollReveal>
             );
           })}
         </div>

@@ -25,16 +25,16 @@ export const navLinks = [
   { label: "Experience", href: "#experience" },
   { label: "Gallery", href: "#gallery" },
   { label: "Packages", href: "#packages" },
-  { label: "Team", href: "#team" },
+  { label: "Artists", href: "#team" },
   { label: "Reviews", href: "#reviews" },
   { label: "Book Now", href: "#booking" },
 ];
 
 export const trustBadges = [
-  "Premium Salon Experience",
-  "Expert Stylists",
-  "Personalized Care",
+  "Expert Beauty Artists",
   "Bridal & Party Ready",
+  "Personalized Care",
+  "Smooth Luxury Experience",
 ];
 
 export const heroImage =
@@ -123,7 +123,7 @@ export const services = [
     details: "Hair, beard, skin refresh, and finishing details combined into one calm appointment.",
   },
   {
-    title: "Personalized Beauty Consultation",
+    title: "Beauty Consultation",
     icon: FaRegSmileBeam,
     image: "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=900&q=84",
     price: "From Rs. 999",
@@ -140,17 +140,17 @@ export const experienceSteps = [
     description: "We begin with your preferences, comfort, occasion, and the mood you want to carry.",
   },
   {
-    title: "Premium Service Selection",
+    title: "Beauty Ritual Selection",
     icon: FaGem,
     description: "Your artist curates the right ritual, products, finish, and timing for your appointment.",
   },
   {
-    title: "Relaxing Beauty Ritual",
+    title: "Premium Salon Experience",
     icon: GiSparkles,
     description: "Soft lighting, careful pacing, and focused artistry make the service feel calm and personal.",
   },
   {
-    title: "Final Styling Moment",
+    title: "Signature Final Look",
     icon: FaStar,
     description: "The finishing details are refined until your look feels polished, comfortable, and complete.",
   },
@@ -162,21 +162,21 @@ export const packages = [
     price: "Rs. 4,999",
     duration: "60 min",
     bestFor: "First-time glow rituals",
-    features: ["Luxury facial", "Basic hair styling", "Quick skin refresh"],
+    features: ["Luxury facial", "Quick hair styling", "Skin refresh"],
   },
   {
     name: "Hair Luxe",
     price: "Rs. 6,999",
-    duration: "2 hrs",
+    duration: "90 min",
     bestFor: "Fresh cuts and finish",
-    features: ["Style consultation", "Premium hair spa", "Signature blow finish"],
+    features: ["Hair spa", "Styling", "Care consultation"],
   },
   {
     name: "Bridal Royal",
     price: "Rs. 29,999",
     duration: "4+ hrs",
     bestFor: "Wedding day artistry",
-    features: ["Bridal makeup", "Hair styling", "Skin prep", "Draping assistance", "Touch-up guidance"],
+    features: ["Bridal makeup", "Hair styling", "Skin prep", "Draping assistance"],
     loved: true,
   },
   {
@@ -184,21 +184,21 @@ export const packages = [
     price: "Rs. 8,499",
     duration: "2 hrs",
     bestFor: "Events and evenings",
-    features: ["Party makeup", "Hair styling", "Lash finish", "Glow setting"],
+    features: ["Party makeup", "Hair styling", "Finishing touch"],
   },
   {
     name: "Nail Studio",
     price: "Rs. 3,999",
-    duration: "90 min",
+    duration: "75 min",
     bestFor: "Statement nails",
-    features: ["Nail shaping", "Gel finish", "Custom accent art"],
+    features: ["Nail art", "Premium polish", "Care finish"],
   },
   {
     name: "Complete Makeover",
     price: "Rs. 15,999",
-    duration: "3.5 hrs",
+    duration: "3+ hrs",
     bestFor: "A full beauty reset",
-    features: ["Skin ritual", "Hair styling", "Makeup finish", "Nail polish refresh"],
+    features: ["Hair", "Makeup", "Skin care", "Styling"],
   },
 ];
 
@@ -268,25 +268,25 @@ export const galleryItems = [
 export const transformations = [
   {
     title: "Hair Refresh",
-    copy: "From everyday elegance to a glossy event-ready finish.",
+    copy: "A polished refresh that keeps your personal style at the center.",
     before: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=700&q=84",
     after: "https://images.unsplash.com/photo-1536303158031-c868b371399f?auto=format&fit=crop&w=700&q=84",
   },
   {
     title: "Bridal Look",
-    copy: "Soft, composed, and carefully shaped for a meaningful day.",
+    copy: "Soft, composed artistry for a look that feels graceful and personal.",
     before: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=700&q=84",
     after: "https://images.unsplash.com/photo-1603217039863-aa0c865404f7?auto=format&fit=crop&w=700&q=84",
   },
   {
     title: "Nail Art",
-    copy: "A refined detail that makes the whole look feel considered.",
+    copy: "Detailed nail artistry that adds a refined finishing note.",
     before: "https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=700&q=84",
     after: "https://images.unsplash.com/photo-1610992015793-44b970a67012?auto=format&fit=crop&w=700&q=84",
   },
   {
     title: "Skin Care Glow",
-    copy: "A calm skin ritual with a fresh, comfortable finish.",
+    copy: "A calming ritual that leaves the appointment feeling fresh and cared for.",
     before: "https://images.unsplash.com/photo-1589710751893-f9a6770ad71b?auto=format&fit=crop&w=700&q=84",
     after: "https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?auto=format&fit=crop&w=700&q=84",
   },
@@ -294,38 +294,38 @@ export const transformations = [
 
 export const team = [
   {
-    name: "Aarohi Mehra",
+    name: "Aanya Kapoor",
     role: "Senior Hair Artist",
     image: "https://images.unsplash.com/photo-1502823403499-6ccfcf4fb453?auto=format&fit=crop&w=700&q=84",
     description: "Known for polished layers, soft movement, and client-first styling plans.",
     tags: ["Cuts", "Color Mood", "Styling"],
   },
   {
-    name: "Naina Kapoor",
+    name: "Meera Arora",
     role: "Bridal Makeup Expert",
     image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=84",
     description: "Creates graceful bridal looks with a calm, detail-focused appointment flow.",
     tags: ["Bridal", "Draping", "Soft Glam"],
   },
   {
-    name: "Ira Sen",
+    name: "Riya Malhotra",
     role: "Skin Care Specialist",
     image: "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=700&q=84",
     description: "Builds refreshing rituals that prioritize comfort, glow, and consistency.",
     tags: ["Facials", "Rituals", "Care Plans"],
   },
   {
-    name: "Kiara Rao",
+    name: "Sanvi Mehta",
     role: "Nail Art Designer",
     image: "https://images.unsplash.com/photo-1464863979621-258859e62245?auto=format&fit=crop&w=700&q=84",
     description: "Designs delicate metallic lines, modern minimal sets, and art-led nail moments.",
     tags: ["Gel", "Nail Art", "Detailing"],
   },
   {
-    name: "Mira Anand",
+    name: "Kiara Sharma",
     role: "Salon Experience Manager",
     image: "https://images.unsplash.com/photo-1509967419530-da38b4704bc6?auto=format&fit=crop&w=700&q=84",
-    description: "Keeps appointments beautifully coordinated, thoughtful, and smooth from arrival.",
+    description: "Keeps appointments beautifully coordinated, thoughtful, and smooth from arrival to final look.",
     tags: ["Guest Care", "Planning", "Packages"],
   },
 ];
@@ -389,7 +389,7 @@ export const faqs = [
     answer: "Appointments are recommended so the demo 4 team can reserve the right artist, room, and timing for your service.",
   },
   {
-    question: "Do you provide bridal packages?",
+    question: "Do you offer bridal packages?",
     answer: "Yes. demo 4 includes bridal makeup, hair styling, skin prep, draping assistance, and touch-up guidance in selected bridal packages.",
   },
   {
@@ -440,6 +440,6 @@ export const socialLinks = [
 
 export const footerServices = ["Hair Styling", "Bridal Makeup", "Luxury Facials", "Nail Art Studio", "Spa & Relaxation"];
 
-export const categories = ["All", "Hair", "Makeup", "Nails", "Skin Care", "Bridal", "Spa"];
+export const categories = ["All", "Hair", "Makeup", "Bridal", "Nails", "Skin Care", "Spa"];
 
 export const serviceOptions = services.map((service) => service.title);

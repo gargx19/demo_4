@@ -1,8 +1,46 @@
-import { useEffect, useMemo, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
 import { FiChevronLeft, FiChevronRight, FiX } from "react-icons/fi";
 import { categories, galleryItems } from "../data/siteData";
 import SectionHeading from "./SectionHeading";
+
+function GalleryCard({ item, index, onSelect }) {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 94%", "end 12%"] });
+  const y = useTransform(scrollYProgress, [0, 0.5, 1], [34, 0, -34]);
+  const opacity = useTransform(scrollYProgress, [0, 0.34, 1], [0, 1, 0.92]);
+  const clipPath = useTransform(scrollYProgress, [0, 0.42, 1], ["inset(12% 0% 12% 0%)", "inset(0% 0% 0% 0%)", "inset(4% 0% 4% 0%)"]);
+
+  return (
+    <motion.button
+      ref={ref}
+      layout
+      type="button"
+      initial={false}
+      animate={{ filter: "blur(0px)" }}
+      exit={{ opacity: 0, y: 20, filter: "blur(10px)" }}
+      transition={{ duration: 0.45, delay: index * 0.025 }}
+      onClick={() => onSelect(index)}
+      className="group image-sheen relative mb-5 w-full break-inside-avoid overflow-hidden rounded-lg border border-pearl/13 bg-pearl/[0.055] text-left shadow-[0_18px_60px_rgba(0,0,0,0.28)] focus:outline-none focus:ring-2 focus:ring-champagne/45"
+      style={{ opacity, clipPath }}
+    >
+      <motion.img
+        src={item.image}
+        alt={`${item.title} in the demo 4 signature looks gallery`}
+        loading="lazy"
+        style={{ y }}
+        className={`w-full object-cover transition duration-700 group-hover:scale-105 ${
+          index % 4 === 0 ? "h-[420px]" : index % 3 === 0 ? "h-[330px]" : "h-[270px]"
+        }`}
+      />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_35%,rgba(9,7,7,0.86))]" />
+      <div className="absolute inset-x-0 bottom-0 translate-y-2 p-5 opacity-90 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+        <p className="text-xs font-bold uppercase tracking-[0.22em] text-champagne">{item.category}</p>
+        <h3 className="mt-2 font-display text-2xl font-semibold text-pearl">{item.title}</h3>
+      </div>
+    </motion.button>
+  );
+}
 
 export default function Gallery() {
   const [activeCategory, setActiveCategory] = useState("All");
@@ -66,31 +104,12 @@ export default function Gallery() {
         <motion.div layout className="mt-10 columns-1 gap-5 sm:columns-2 lg:columns-3">
           <AnimatePresence mode="popLayout">
             {filteredItems.map((item, index) => (
-              <motion.button
-                layout
+              <GalleryCard
                 key={item.title}
-                type="button"
-                initial={{ opacity: 0, y: 30, filter: "blur(10px)" }}
-                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                exit={{ opacity: 0, y: 20, filter: "blur(10px)" }}
-                transition={{ duration: 0.45, delay: index * 0.025 }}
-                onClick={() => setSelectedIndex(index)}
-                className="group image-sheen relative mb-5 w-full break-inside-avoid overflow-hidden rounded-lg border border-pearl/13 bg-pearl/[0.055] text-left shadow-[0_18px_60px_rgba(0,0,0,0.28)] focus:outline-none focus:ring-2 focus:ring-champagne/45"
-              >
-                <img
-                  src={item.image}
-                  alt={`${item.title} in the demo 4 signature looks gallery`}
-                  loading="lazy"
-                  className={`w-full object-cover transition duration-700 group-hover:scale-105 ${
-                    index % 4 === 0 ? "h-[420px]" : index % 3 === 0 ? "h-[330px]" : "h-[270px]"
-                  }`}
-                />
-                <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_35%,rgba(9,7,7,0.86))]" />
-                <div className="absolute inset-x-0 bottom-0 translate-y-2 p-5 opacity-90 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-                  <p className="text-xs font-bold uppercase tracking-[0.22em] text-champagne">{item.category}</p>
-                  <h3 className="mt-2 font-display text-2xl font-semibold text-pearl">{item.title}</h3>
-                </div>
-              </motion.button>
+                item={item}
+                index={index}
+                onSelect={setSelectedIndex}
+              />
             ))}
           </AnimatePresence>
         </motion.div>

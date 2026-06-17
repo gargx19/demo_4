@@ -1,38 +1,17 @@
-import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { useRef, useState } from "react";
+import { useMotionValueEvent, useScroll, useTransform } from "framer-motion";
 import { stats } from "../data/siteData";
+import ScrollReveal from "./ScrollReveal";
 
 function Counter({ stat }) {
   const [value, setValue] = useState(0);
   const ref = useRef(null);
-  const hasAnimated = useRef(false);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 88%", "end 44%"] });
+  const progress = useTransform(scrollYProgress, [0, 0.78, 1], [0, 1, 1]);
 
-  useEffect(() => {
-    const node = ref.current;
-    if (!node) return undefined;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting || hasAnimated.current) return;
-        hasAnimated.current = true;
-        const start = performance.now();
-        const duration = 1450;
-
-        const tick = (now) => {
-          const progress = Math.min((now - start) / duration, 1);
-          const eased = 1 - Math.pow(1 - progress, 3);
-          setValue(stat.value * eased);
-          if (progress < 1) requestAnimationFrame(tick);
-        };
-
-        requestAnimationFrame(tick);
-      },
-      { threshold: 0.35 },
-    );
-
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [stat.value]);
+  useMotionValueEvent(progress, "change", (latest) => {
+    setValue(stat.value * latest);
+  });
 
   const formatted = stat.decimals ? value.toFixed(stat.decimals) : Math.round(value).toLocaleString("en-IN");
 
@@ -51,11 +30,8 @@ export default function Stats() {
   return (
     <section className="relative py-20">
       <div className="section-frame">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        <ScrollReveal
+          distance={40}
           className="glass-card rounded-lg p-6 sm:p-8"
         >
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
@@ -63,7 +39,7 @@ export default function Stats() {
               <Counter key={stat.label} stat={stat} />
             ))}
           </div>
-        </motion.div>
+        </ScrollReveal>
       </div>
     </section>
   );

@@ -1,17 +1,17 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
 import { transformations } from "../data/siteData";
 import SectionHeading from "./SectionHeading";
+import ScrollReveal from "./ScrollReveal";
 
 function CompareCard({ item, index }) {
   const [position, setPosition] = useState(52);
 
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 34, filter: "blur(12px)" }}
-      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-      viewport={{ once: true, margin: "-70px" }}
-      transition={{ duration: 0.62, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
+    <ScrollReveal
+      as="article"
+      index={index}
+      distance={54}
+      rotate={4}
       className="glass-card metal-border overflow-hidden rounded-lg"
     >
       <div className="relative h-[360px] overflow-hidden">
@@ -40,7 +40,7 @@ function CompareCard({ item, index }) {
         <h3 className="font-display text-3xl font-semibold text-pearl">{item.title}</h3>
         <p className="mt-3 text-sm leading-7 text-pearl/66">{item.copy}</p>
       </div>
-    </motion.article>
+    </ScrollReveal>
   );
 }
 
@@ -50,8 +50,8 @@ export default function BeforeAfter() {
       <div className="section-frame">
         <SectionHeading
           eyebrow="Transformations"
-          title="Everyday elegance, special-day confidence."
-          copy="A positive view of styling journeys, skin care rituals, nail details, and bridal artistry at demo 4."
+          title="Beautiful Transformations, Personal to You"
+          copy="From everyday elegance to special-day confidence, demo 4 creates looks that feel polished, personal, and memorable."
         />
         <h2 id="before-after-title" className="sr-only">
           demo 4 before and after transformations

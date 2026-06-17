@@ -4,6 +4,7 @@ import { FiClock, FiX } from "react-icons/fi";
 import { FaArrowRight } from "react-icons/fa";
 import { services } from "../data/siteData";
 import SectionHeading from "./SectionHeading";
+import ScrollReveal from "./ScrollReveal";
 
 function ServiceCard({ service, index, onSelect }) {
   const Icon = service.icon;
@@ -25,11 +26,14 @@ function ServiceCard({ service, index, onSelect }) {
   };
 
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 36, filter: "blur(12px)" }}
-      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.62, delay: index * 0.045, ease: [0.22, 1, 0.36, 1] }}
+    <ScrollReveal
+      as="article"
+      index={index}
+      distance={62}
+      rotate={5}
+      className="h-full"
+    >
+      <div
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       className="glass-card metal-border group flex h-full transform-gpu flex-col overflow-hidden rounded-lg transition duration-300 hover:-translate-y-2"
@@ -69,7 +73,8 @@ function ServiceCard({ service, index, onSelect }) {
           <FaArrowRight aria-hidden="true" />
         </button>
       </div>
-    </motion.article>
+      </div>
+    </ScrollReveal>
   );
 }
 
@@ -84,6 +89,7 @@ function ServiceModal({ service, onClose }) {
 
   if (!service) return null;
   const Icon = service.icon;
+  const benefits = ["Personal consultation", "Premium ritual pacing", "Comfort-focused finish"];
 
   return (
     <motion.div
@@ -124,6 +130,16 @@ function ServiceModal({ service, onClose }) {
             {service.title}
           </h3>
           <p className="mt-4 text-base leading-8 text-pearl/70">{service.details}</p>
+          <div className="mt-6">
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-pearl/42">Benefits</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {benefits.map((benefit) => (
+                <span key={benefit} className="rounded-full border border-pearl/12 bg-pearl/[0.055] px-3 py-1 text-xs font-semibold text-pearl/68">
+                  {benefit}
+                </span>
+              ))}
+            </div>
+          </div>
           <div className="mt-7 grid gap-3 sm:grid-cols-2">
             <div className="rounded-lg border border-pearl/12 bg-pearl/[0.055] p-4">
               <p className="text-xs uppercase tracking-[0.22em] text-pearl/42">Starting Price</p>
@@ -154,9 +170,9 @@ export default function Services() {
     <section id="services" className="relative py-24 sm:py-28">
       <div className="section-frame">
         <SectionHeading
-          eyebrow="Signature Beauty Services"
-          title="Premium rituals shaped around comfort, confidence, and care."
-          copy="From hair rituals to bridal artistry, every service at demo 4 is designed around comfort, confidence, and premium care."
+          eyebrow="Services"
+          title="Signature Beauty Services"
+          copy="Every service at demo 4 is designed as a premium ritual — personal, calming, polished, and beautifully detailed."
         />
 
         <div className="mt-14 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">

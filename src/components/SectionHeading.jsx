@@ -1,14 +1,12 @@
-import { motion } from "framer-motion";
+import ScrollReveal from "./ScrollReveal";
 
 export default function SectionHeading({ eyebrow, title, copy, align = "center" }) {
   const centered = align === "center";
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 28, filter: "blur(12px)" }}
-      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+    <ScrollReveal
+      distance={34}
+      blur={10}
       className={`${centered ? "mx-auto text-center" : ""} max-w-3xl`}
     >
       {eyebrow && (
@@ -20,6 +18,6 @@ export default function SectionHeading({ eyebrow, title, copy, align = "center" 
         {title}
       </h2>
       {copy && <p className="mt-5 text-base leading-8 text-pearl/68 sm:text-lg">{copy}</p>}
-    </motion.div>
+    </ScrollReveal>
   );
 }

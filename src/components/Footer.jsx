@@ -1,11 +1,15 @@
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { useRef, useState } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { FiSend } from "react-icons/fi";
 import { footerServices, navLinks, socialLinks } from "../data/siteData";
 
 export default function Footer() {
+  const footerRef = useRef(null);
   const [email, setEmail] = useState("");
   const [joined, setJoined] = useState(false);
+  const { scrollYProgress } = useScroll({ target: footerRef, offset: ["start end", "end end"] });
+  const objectY = useTransform(scrollYProgress, [0, 1], [90, -26]);
+  const objectRotate = useTransform(scrollYProgress, [0, 1], [-30, 32]);
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -16,13 +20,23 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative overflow-hidden border-t border-pearl/10 py-14">
+    <footer ref={footerRef} className="relative overflow-hidden border-t border-pearl/10 py-14">
       <div className="absolute inset-0 bg-[linear-gradient(120deg,rgba(241,209,154,0.1),transparent_36%),linear-gradient(260deg,rgba(187,167,255,0.08),transparent_46%)]" />
       <motion.div
         aria-hidden="true"
         className="absolute left-0 top-0 h-px w-full bg-gradient-to-r from-transparent via-champagne/60 to-transparent"
         animate={{ opacity: [0.35, 0.85, 0.35] }}
         transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <motion.div
+        aria-hidden="true"
+        className="scene-object glass-ring absolute right-[8%] top-12 hidden h-28 w-28 md:block"
+        style={{ y: objectY, rotate: objectRotate }}
+      />
+      <motion.div
+        aria-hidden="true"
+        className="scene-object serum-bottle absolute bottom-8 left-[6%] hidden h-32 w-12 opacity-70 lg:block"
+        style={{ y: objectY, rotate: objectRotate }}
       />
 
       <div className="section-frame relative grid gap-10 lg:grid-cols-[1.2fr_0.8fr_0.8fr_1.1fr]">

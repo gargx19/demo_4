@@ -34,7 +34,7 @@ export default function Testimonials() {
             align="left"
             eyebrow="Reviews"
             title="Client Love for demo 4"
-            copy="Warm words from fictional demo clients, written to feel grounded, specific, and presentation-ready."
+            copy="Calm appointments, thoughtful artists, and polished results shared through grounded client stories."
           />
           <div className="flex gap-3">
             <button
